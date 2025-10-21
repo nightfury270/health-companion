@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - Smart Health Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .offline-container {
+            text-align: center;
+            max-width: 500px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .offline-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        .offline-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        
+        .offline-message {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .offline-features {
+            text-align: left;
+            margin: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .offline-features h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .offline-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .offline-features li {
+            margin: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .offline-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .retry-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .retry-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .emergency-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(244, 67, 54, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+        
+        .emergency-info h4 {
+            margin-top: 0;
+            color: #ffcdd2;
+        }
+        
+        .emergency-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffcdd2;
+            text-decoration: none;
+            display: block;
+            margin: 10px 0;
+        }
+        
+        .emergency-number:hover {
+            color: white;
+        }
+        
+        @media (max-width: 600px) {
+            .offline-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+            
+            .offline-title {
+                font-size: 2rem;
+            }
+            
+            .offline-message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-icon">
+            <span class="material-icons">cloud_off</span>
+        </div>
+        
+        <h1 class="offline-title">You're Offline</h1>
+        
+        <p class="offline-message">
+            Don't worry! Smart Health Companion still has many features available offline to help you stay healthy and safe.
+        </p>
+        
+        <div class="offline-features">
+            <h3>Available Offline Features:</h3>
+            <ul>
+                <li>First Aid Instructions</li>
+                <li>Basic Symptom Checker</li>
+                <li>Health Data Tracking</li>
+                <li>Emergency Contact Information</li>
+                <li>Offline Health Tips</li>
+            </ul>
+        </div>
+        
+        <button class="retry-button" onclick="window.location.reload()">
+            <span class="material-icons" style="vertical-align: middle; margin-right: 10px;">refresh</span>
+            Try Again
+        </button>
+        
+        <div class="emergency-info">
+            <h4>🚨 Emergency Situation?</h4>
+            <p>If you need immediate medical assistance:</p>
+            <a href="tel:911" class="emergency-number">📞 Call 911</a>
+            <p style="font-size: 0.9rem; margin: 10px 0 0 0;">
+                Emergency services are always available regardless of internet connection.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Check for online status periodically
+        setInterval(() => {
+            if (navigator.onLine) {
+                window.location.reload();
+            }
+        }, 5000);
+        
+        // Listen for online event
+        window.addEventListener('online', () => {
+            window.location.reload();
+        });
+        
+        // Add some offline functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            // Cache key health information for offline use
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.ready.then(registration => {
+                    console.log('Service Worker ready for offline features');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

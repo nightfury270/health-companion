@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Tracker Logs - Smart Health Companion</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .logs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .log-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .log-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+        
+        .log-count {
+            background: var(--primary-100);
+            color: var(--primary-700);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .log-entry {
+            background: var(--gray-50);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid var(--primary-500);
+        }
+        
+        .log-entry:last-child {
+            margin-bottom: 0;
+        }
+        
+        .log-timestamp {
+            color: var(--gray-500);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .log-data {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .log-field {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .log-label {
+            font-weight: 500;
+            color: var(--gray-700);
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .log-value {
+            color: var(--gray-900);
+            font-weight: 600;
+        }
+        
+        .no-data {
+            text-align: center;
+            color: var(--gray-500);
+            padding: 2rem;
+            font-style: italic;
+        }
+        
+        .export-btn {
+            background: var(--primary-500);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .export-btn:hover {
+            background: var(--primary-600);
+        }
+        
+        .clear-btn {
+            background: var(--error-500);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+        
+        .clear-btn:hover {
+            background: var(--error-600);
+        }
+        
+        .back-btn {
+            background: var(--primary-500);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .back-btn:hover {
+            background: var(--primary-600);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+    </style>
+</head>
+<body>
+    <div class="logs-container">
+        <div class="log-header">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="back-btn" onclick="goBack()">← Back</button>
+                <h1>Health Tracker Logs</h1>
+            </div>
+            <div>
+                <button class="export-btn" onclick="exportAllLogs()">Export All Data</button>
+                <button class="clear-btn" onclick="clearAllLogs()">Clear All Data</button>
+            </div>
+        </div>
+        
+        <!-- Vital Signs Logs -->
+        <div class="log-section">
+            <div class="log-header">
+                <h2 class="log-title">💓 Vital Signs</h2>
+                <span class="log-count" id="vitals-count">0 entries</span>
+            </div>
+            <div id="vitals-logs">
+                <!-- Vital signs logs will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Symptom Checker Logs -->
+        <div class="log-section">
+            <div class="log-header">
+                <h2 class="log-title">🔍 Symptom Analysis</h2>
+                <span class="log-count" id="symptoms-count">0 entries</span>
+            </div>
+            <div id="symptoms-logs">
+                <!-- Symptom logs will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- First Aid Usage Logs -->
+        <div class="log-section">
+            <div class="log-header">
+                <h2 class="log-title">🩹 First Aid Usage</h2>
+                <span class="log-count" id="firstaid-count">0 entries</span>
+            </div>
+            <div id="firstaid-logs">
+                <!-- First aid logs will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Healthcare Finder Logs -->
+        <div class="log-section">
+            <div class="log-header">
+                <h2 class="log-title">🏥 Healthcare Searches</h2>
+                <span class="log-count" id="healthcare-count">0 entries</span>
+            </div>
+            <div id="healthcare-logs">
+                <!-- Healthcare logs will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Emergency Alerts Logs -->
+        <div class="log-section">
+            <div class="log-header">
+                <h2 class="log-title">🚨 Emergency Alerts</h2>
+                <span class="log-count" id="emergency-count">0 entries</span>
+            </div>
+            <div id="emergency-logs">
+                <!-- Emergency logs will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load all health logs when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAllHealthLogs();
+        });
+
+        function loadAllHealthLogs() {
+            loadVitalsLogs();
+            loadSymptomsLogs();
+            loadFirstAidLogs();
+            loadHealthcareLogs();
+            loadEmergencyLogs();
+        }
+
+        function loadVitalsLogs() {
+            const vitals = JSON.parse(localStorage.getItem('vitals') || '[]');
+            const container = document.getElementById('vitals-logs');
+            const count = document.getElementById('vitals-count');
+            
+            count.textContent = `${vitals.length} entries`;
+            
+            if (vitals.length === 0) {
+                container.innerHTML = '<div class="no-data">No vital signs recorded yet.</div>';
+                return;
+            }
+            
+            container.innerHTML = vitals.map(vital => `
+                <div class="log-entry">
+                    <div class="log-timestamp">${new Date(vital.timestamp).toLocaleString()}</div>
+                    <div class="log-data">
+                        ${vital.bloodPressure ? `
+                            <div class="log-field">
+                                <span class="log-label">Blood Pressure</span>
+                                <span class="log-value">${vital.bloodPressure}</span>
+                            </div>
+                        ` : ''}
+                        ${vital.heartRate ? `
+                            <div class="log-field">
+                                <span class="log-label">Heart Rate</span>
+                                <span class="log-value">${vital.heartRate} BPM</span>
+                            </div>
+                        ` : ''}
+                        ${vital.temperature ? `
+                            <div class="log-field">
+                                <span class="log-label">Temperature</span>
+                                <span class="log-value">${vital.temperature}°F</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadSymptomsLogs() {
+            const symptoms = JSON.parse(localStorage.getItem('symptoms') || '[]');
+            const container = document.getElementById('symptoms-logs');
+            const count = document.getElementById('symptoms-count');
+            
+            count.textContent = `${symptoms.length} entries`;
+            
+            if (symptoms.length === 0) {
+                container.innerHTML = '<div class="no-data">No symptom analysis performed yet.</div>';
+                return;
+            }
+            
+            container.innerHTML = symptoms.map(symptom => `
+                <div class="log-entry">
+                    <div class="log-timestamp">${new Date(symptom.timestamp).toLocaleString()}</div>
+                    <div class="log-data">
+                        <div class="log-field">
+                            <span class="log-label">Symptoms</span>
+                            <span class="log-value">${symptom.symptoms}</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Duration</span>
+                            <span class="log-value">${symptom.duration || 'Not specified'}</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Possible Conditions</span>
+                            <span class="log-value">${symptom.conditions ? symptom.conditions.length : 0} found</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadFirstAidLogs() {
+            const firstAid = JSON.parse(localStorage.getItem('firstaid') || '[]');
+            const container = document.getElementById('firstaid-logs');
+            const count = document.getElementById('firstaid-count');
+            
+            count.textContent = `${firstAid.length} entries`;
+            
+            if (firstAid.length === 0) {
+                container.innerHTML = '<div class="no-data">No first aid procedures accessed yet.</div>';
+                return;
+            }
+            
+            container.innerHTML = firstAid.map(entry => `
+                <div class="log-entry">
+                    <div class="log-timestamp">${new Date(entry.timestamp).toLocaleString()}</div>
+                    <div class="log-data">
+                        <div class="log-field">
+                            <span class="log-label">Procedure</span>
+                            <span class="log-value">${entry.procedure}</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Category</span>
+                            <span class="log-value">${entry.category}</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Emergency</span>
+                            <span class="log-value">${entry.isEmergency ? 'Yes' : 'No'}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadHealthcareLogs() {
+            const healthcare = JSON.parse(localStorage.getItem('healthcare') || '[]');
+            const container = document.getElementById('healthcare-logs');
+            const count = document.getElementById('healthcare-count');
+            
+            count.textContent = `${healthcare.length} entries`;
+            
+            if (healthcare.length === 0) {
+                container.innerHTML = '<div class="no-data">No healthcare facilities searched yet.</div>';
+                return;
+            }
+            
+            container.innerHTML = healthcare.map(entry => `
+                <div class="log-entry">
+                    <div class="log-timestamp">${new Date(entry.timestamp).toLocaleString()}</div>
+                    <div class="log-data">
+                        <div class="log-field">
+                            <span class="log-label">Location</span>
+                            <span class="log-value">${entry.latitude}, ${entry.longitude}</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Facilities Found</span>
+                            <span class="log-value">${entry.facilitiesFound || 0}</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Search Type</span>
+                            <span class="log-value">${entry.searchType || 'General'}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadEmergencyLogs() {
+            const emergencies = JSON.parse(localStorage.getItem('emergencies') || '[]');
+            const container = document.getElementById('emergency-logs');
+            const count = document.getElementById('emergency-count');
+            
+            count.textContent = `${emergencies.length} entries`;
+            
+            if (emergencies.length === 0) {
+                container.innerHTML = '<div class="no-data">No emergency alerts triggered yet.</div>';
+                return;
+            }
+            
+            container.innerHTML = emergencies.map(emergency => `
+                <div class="log-entry">
+                    <div class="log-timestamp">${new Date(emergency.timestamp).toLocaleString()}</div>
+                    <div class="log-data">
+                        <div class="log-field">
+                            <span class="log-label">Alert Type</span>
+                            <span class="log-value">${emergency.type}</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Location</span>
+                            <span class="log-value">${emergency.latitude ? emergency.latitude + ', ' + emergency.longitude : 'Not available'}</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Status</span>
+                            <span class="log-value">${emergency.status}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function exportAllLogs() {
+            const allData = {
+                vitals: JSON.parse(localStorage.getItem('vitals') || '[]'),
+                symptoms: JSON.parse(localStorage.getItem('symptoms') || '[]'),
+                firstAid: JSON.parse(localStorage.getItem('firstaid') || '[]'),
+                healthcare: JSON.parse(localStorage.getItem('healthcare') || '[]'),
+                emergencies: JSON.parse(localStorage.getItem('emergencies') || '[]'),
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(allData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `health-logs-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            alert('All health logs exported successfully!');
+        }
+
+        function clearAllLogs() {
+            if (confirm('Are you sure you want to clear all health logs? This action cannot be undone.')) {
+                localStorage.removeItem('vitals');
+                localStorage.removeItem('symptoms');
+                localStorage.removeItem('firstaid');
+                localStorage.removeItem('healthcare');
+                localStorage.removeItem('emergencies');
+                loadAllHealthLogs();
+                alert('All health logs cleared successfully!');
+            }
+        }
+
+        function goBack() {
+            // Always redirect to the main application page
+            window.location.href = 'http://localhost:3001/';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Health Companion - Mobile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/mobile-styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2196F3">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Health Companion">
+</head>
+<body>
+    <!-- Mobile Navigation -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <h1 class="app-title">Smart Health Companion</h1>
+            <button class="menu-toggle" id="menu-toggle">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Emergency SOS Button - Always Visible -->
+    <div class="sos-floating-button" id="sos-button">
+        <span class="material-icons">emergency</span>
+        <span class="sos-text">SOS</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="mobile-main">
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-grid">
+                <button class="action-card" id="symptom-checker-mobile">
+                    <span class="material-icons">search</span>
+                    <span>Symptoms</span>
+                </button>
+                <button class="action-card" id="first-aid-mobile">
+                    <span class="material-icons">medical_services</span>
+                    <span>First Aid</span>
+                </button>
+                <button class="action-card" id="health-tracker-mobile">
+                    <span class="material-icons">favorite</span>
+                    <span>Health</span>
+                </button>
+                <button class="action-card" id="nearby-healthcare-mobile">
+                    <span class="material-icons">location_on</span>
+                    <span>Nearby</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Recent Health Records -->
+        <section class="recent-records">
+            <h2>Recent Health Records</h2>
+            <div id="recent-records-list" class="records-list">
+                <!-- Dynamic content -->
+            </div>
+        </section>
+
+        <!-- Medication Reminders -->
+        <section class="medication-reminders">
+            <h2>Medication Reminders</h2>
+            <div id="medication-list" class="medication-list">
+                <!-- Dynamic content -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-page="home">
+            <span class="material-icons">home</span>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" data-page="health">
+            <span class="material-icons">favorite</span>
+            <span>Health</span>
+        </button>
+        <button class="nav-item" data-page="emergency">
+            <span class="material-icons">emergency</span>
+            <span>Emergency</span>
+        </button>
+        <button class="nav-item" data-page="profile">
+            <span class="material-icons">person</span>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- Mobile Modals -->
+    <!-- Symptom Checker Modal -->
+    <div class="mobile-modal" id="symptom-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Symptom Checker</h3>
+                <button class="close-modal" data-modal="symptom-modal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <input type="text" id="mobile-symptom-input" placeholder="Enter your symptoms...">
+                    <button id="check-symptoms-mobile">Check</button>
+                </div>
+                <div id="mobile-symptom-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- First Aid Modal -->
+    <div class="mobile-modal" id="first-aid-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>First Aid Guide</h3>
+                <button class="close-modal" data-modal="first-aid-modal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="first-aid-categories">
+                    <button class="first-aid-btn" data-category="cpr">CPR</button>
+                    <button class="first-aid-btn" data-category="burns">Burns</button>
+                    <button class="first-aid-btn" data-category="bleeding">Bleeding</button>
+                    <button class="first-aid-btn" data-category="choking">Choking</button>
+                </div>
+                <div id="mobile-first-aid-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Health Tracker Modal -->
+    <div class="mobile-modal" id="health-tracker-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Health Tracker</h3>
+                <button class="close-modal" data-modal="health-tracker-modal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="vitals-form">
+                    <div class="input-group">
+                        <label>Blood Pressure</label>
+                        <input type="text" id="mobile-bp" placeholder="120/80">
+                    </div>
+                    <div class="input-group">
+                        <label>Heart Rate</label>
+                        <input type="number" id="mobile-hr" placeholder="72">
+                    </div>
+                    <div class="input-group">
+                        <label>Temperature</label>
+                        <input type="number" id="mobile-temp" placeholder="98.6">
+                    </div>
+                    <button id="save-vitals-mobile">Save Vitals</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div class="mobile-modal emergency-modal" id="emergency-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Emergency SOS</h3>
+                <button class="close-modal" data-modal="emergency-modal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="emergency-actions">
+                    <button class="emergency-btn call-911" id="call-911">
+                        <span class="material-icons">phone</span>
+                        <span>Call 911</span>
+                    </button>
+                    <button class="emergency-btn alert-contacts" id="alert-contacts">
+                        <span class="material-icons">notifications</span>
+                        <span>Alert Contacts</span>
+                    </button>
+                    <button class="emergency-btn share-location" id="share-location">
+                        <span class="material-icons">location_on</span>
+                        <span>Share Location</span>
+                    </button>
+                </div>
+                <div class="emergency-info">
+                    <p>Your current location will be shared with emergency contacts and services.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Offline Indicator -->
+    <div class="offline-indicator" id="offline-indicator">
+        <span class="material-icons">cloud_off</span>
+        <span>You're offline</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/mobile-app.js"></script>
+</body>
+</html>

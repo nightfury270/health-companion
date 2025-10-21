@@ -1,0 +1,225 @@
+# Smart Health Companion - Application Configuration
+
+spring:
+  application:
+    name: smart-health-companion
+  
+  profiles:
+    active: test
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:mysql://localhost:3306/smart_health_companion?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:health_user}
+    password: ${DB_PASSWORD:health_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+      max-lifetime: 1200000
+  
+  # JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+        cache:
+          use_second_level_cache: true
+          use_query_cache: true
+          region:
+            factory_class: org.hibernate.cache.jcache.JCacheRegionFactory
+        spatial:
+          dialect: org.hibernate.spatial.dialect.mysql.MySQL8SpatialDialect
+  
+  # Security Configuration
+  security:
+    jwt:
+      secret: ${JWT_SECRET:mySecretKey123456789012345678901234567890}
+      expiration: ${JWT_EXPIRATION:86400000} # 24 hours in milliseconds
+  
+  # Mail Configuration
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:your-email@gmail.com}
+    password: ${MAIL_PASSWORD:your-app-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            trust: smtp.gmail.com
+  
+  # Cache Configuration
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=1h
+  
+  # Server Configuration
+  servlet:
+    context-path: /api
+  server:
+    port: ${PORT:8080}
+    servlet:
+      encoding:
+        charset: UTF-8
+        enabled: true
+        force: true
+
+# Application-specific Configuration
+app:
+  # Google Places API Configuration
+  google:
+    places:
+      api:
+        key: ${GOOGLE_PLACES_API_KEY:your-google-places-api-key}
+        base-url: https://maps.googleapis.com/maps/api/place
+  
+  # Twilio SMS Configuration
+  twilio:
+    account-sid: ${TWILIO_ACCOUNT_SID:your-twilio-account-sid}
+    auth-token: ${TWILIO_AUTH_TOKEN:your-twilio-auth-token}
+    phone-number: ${TWILIO_PHONE_NUMBER:+1234567890}
+  
+  # Emergency Services Configuration
+  emergency:
+    phone-number: ${EMERGENCY_PHONE_NUMBER:911}
+    max-contacts-per-user: ${MAX_EMERGENCY_CONTACTS:5}
+    notification-timeout: ${EMERGENCY_NOTIFICATION_TIMEOUT:30000} # 30 seconds
+  
+  # Health Tracking Configuration
+  health:
+    record-retention-days: ${HEALTH_RECORD_RETENTION_DAYS:3650} # 10 years
+    medication-reminder-advance-minutes: ${MEDICATION_REMINDER_ADVANCE_MINUTES:15}
+    max-health-records-per-user: ${MAX_HEALTH_RECORDS_PER_USER:10000}
+  
+  # File Upload Configuration
+  file:
+    upload:
+      dir: ${FILE_UPLOAD_DIR:uploads/}
+      max-size: ${FILE_MAX_SIZE:10MB}
+      allowed-types: ${FILE_ALLOWED_TYPES:image/jpeg,image/png,image/gif,application/pdf}
+
+# Logging Configuration
+logging:
+  level:
+    com.smarthealth: ${LOG_LEVEL:INFO}
+    org.springframework.security: ${SECURITY_LOG_LEVEL:WARN}
+    org.hibernate.SQL: ${SQL_LOG_LEVEL:WARN}
+    org.hibernate.type.descriptor.sql.BasicBinder: ${SQL_BINDER_LOG_LEVEL:WARN}
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: ${LOG_FILE_PATH:logs/smart-health-companion.log}
+
+# Management/Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+# Profile-specific configurations
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/smart_health_companion_dev?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+  
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+logging:
+  level:
+    com.smarthealth: DEBUG
+    org.springframework.security: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+logging:
+  level:
+    com.smarthealth: DEBUG
+    org.springframework.security: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:smart_health_companion}?useSSL=true&serverTimezone=UTC
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+      expiration: ${JWT_EXPIRATION}
+
+logging:
+  level:
+    com.smarthealth: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+  file:
+    name: /var/log/smart-health-companion/application.log
+
+# Production-specific settings
+app:
+  google:
+    places:
+      api:
+        key: ${GOOGLE_PLACES_API_KEY}
+  twilio:
+    account-sid: ${TWILIO_ACCOUNT_SID}
+    auth-token: ${TWILIO_AUTH_TOKEN}
+    phone-number: ${TWILIO_PHONE_NUMBER}
